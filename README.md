@@ -19,3 +19,7 @@ asmr add linux
 ## License
 
 MIT
+
+## Documentation
+
+[Project documentation](https://asmrsh.github.io/linux/) is generated from the package manifest and assembly source. Run `asmr docs` to open the same reference locally.
