@@ -5,39 +5,13 @@
 .ifndef LINUX_ERRNO_INC
 .equ LINUX_ERRNO_INC, 1
 
-.equ LINUX_EPERM,         1
-.equ LINUX_ENOENT,        2
-.equ LINUX_ESRCH,         3
-.equ LINUX_EINTR,         4
-.equ LINUX_EIO,           5
-.equ LINUX_ENXIO,         6
-.equ LINUX_E2BIG,         7
-.equ LINUX_ENOEXEC,       8
-.equ LINUX_EBADF,         9
-.equ LINUX_ECHILD,        10
-.equ LINUX_EAGAIN,        11
-.equ LINUX_ENOMEM,        12
-.equ LINUX_EACCES,        13
-.equ LINUX_EFAULT,        14
-.equ LINUX_EBUSY,         16
-.equ LINUX_EEXIST,        17
-.equ LINUX_EXDEV,         18
-.equ LINUX_ENODEV,        19
-.equ LINUX_ENOTDIR,       20
-.equ LINUX_EISDIR,        21
-.equ LINUX_EINVAL,        22
-.equ LINUX_ENFILE,        23
-.equ LINUX_EMFILE,        24
-.equ LINUX_ENOSPC,        28
-.equ LINUX_ESPIPE,        29
-.equ LINUX_EROFS,         30
-.equ LINUX_EPIPE,         32
-.equ LINUX_ERANGE,        34
-.equ LINUX_ENAMETOOLONG,  36
-.equ LINUX_ENOSYS,        38
-.equ LINUX_ENOTEMPTY,     39
-.equ LINUX_ELOOP,         40
-.equ LINUX_ECONNRESET,    104
+.include "gas-macros/equ.inc"
+
+gas_enum LINUX_, 1, EPERM, ENOENT, ESRCH, EINTR, EIO, ENXIO, E2BIG, ENOEXEC
+gas_enum LINUX_, 9, EBADF, ECHILD, EAGAIN, ENOMEM, EACCES, EFAULT
+gas_enum LINUX_, 16, EBUSY, EEXIST, EXDEV, ENODEV, ENOTDIR, EISDIR, EINVAL, ENFILE
+gas_equ LINUX_, "EMFILE, 24", "ENOSPC, 28", "ESPIPE, 29", "EROFS, 30", "EPIPE, 32", "ERANGE, 34"
+gas_equ LINUX_, "ENAMETOOLONG, 36", "ENOSYS, 38", "ENOTEMPTY, 39", "ELOOP, 40", "ECONNRESET, 104"
 .equ LINUX_ETIMEDOUT,     110
 .equ LINUX_ECONNREFUSED,  111
 

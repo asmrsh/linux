@@ -4,88 +4,32 @@
 .ifndef LINUX_SYSCALL_INC
 .equ LINUX_SYSCALL_INC, 1
 
+.include "gas-macros/equ.inc"
+
 # File & I/O
-.equ LINUX_READ,          0
-.equ LINUX_WRITE,         1
-.equ LINUX_OPEN,          2
-.equ LINUX_CLOSE,         3
-.equ LINUX_STAT,          4
-.equ LINUX_FSTAT,         5
-.equ LINUX_LSTAT,         6
-.equ LINUX_POLL,          7
-.equ LINUX_LSEEK,         8
-.equ LINUX_IOCTL,         16
-.equ LINUX_PREAD64,       17
-.equ LINUX_PWRITE64,      18
-.equ LINUX_ACCESS,        21
-.equ LINUX_PIPE,          22
-.equ LINUX_DUP,           32
-.equ LINUX_DUP2,          33
-.equ LINUX_FCNTL,         72
-.equ LINUX_FSYNC,         74
-.equ LINUX_TRUNCATE,      76
-.equ LINUX_FTRUNCATE,     77
-.equ LINUX_GETCWD,        79
-.equ LINUX_CHDIR,         80
-.equ LINUX_RENAME,        82
-.equ LINUX_MKDIR,         83
-.equ LINUX_RMDIR,         84
-.equ LINUX_LINK,          86
-.equ LINUX_UNLINK,        87
-.equ LINUX_SYMLINK,       88
-.equ LINUX_READLINK,      89
-.equ LINUX_CHMOD,         90
-.equ LINUX_FCHMOD,        91
-.equ LINUX_GETDENTS64,    217
-.equ LINUX_OPENAT,        257
-.equ LINUX_MKDIRAT,       258
-.equ LINUX_UNLINKAT,      263
-.equ LINUX_RENAMEAT,      264
-.equ LINUX_LINKAT,        265
-.equ LINUX_READLINKAT,    267
-.equ LINUX_PIPE2,         293
+gas_enum LINUX_, 0, READ, WRITE, OPEN, CLOSE, STAT, FSTAT, LSTAT, POLL
+gas_equ LINUX_, "LSEEK, 8", "IOCTL, 16", "PREAD64, 17", "PWRITE64, 18", "ACCESS, 21", "PIPE, 22"
+gas_equ LINUX_, "DUP, 32", "DUP2, 33", "FCNTL, 72", "FSYNC, 74", "TRUNCATE, 76", "FTRUNCATE, 77"
+gas_equ LINUX_, "GETCWD, 79", "CHDIR, 80", "RENAME, 82", "MKDIR, 83", "RMDIR, 84", "LINK, 86"
+gas_enum LINUX_, 87, UNLINK, SYMLINK, READLINK, CHMOD, FCHMOD
+gas_equ LINUX_, "GETDENTS64, 217", "OPENAT, 257", "MKDIRAT, 258", "UNLINKAT, 263", "RENAMEAT, 264"
+gas_equ LINUX_, "LINKAT, 265", "READLINKAT, 267", "PIPE2, 293"
 
 # Memory
-.equ LINUX_MMAP,          9
-.equ LINUX_MPROTECT,      10
-.equ LINUX_MUNMAP,        11
-.equ LINUX_BRK,           12
+gas_enum LINUX_, 9, MMAP, MPROTECT, MUNMAP, BRK
 .equ LINUX_MREMAP,        25
 .equ LINUX_MADVISE,       28
 
 # Process & Signals
-.equ LINUX_NANOSLEEP,     35
-.equ LINUX_GETPID,        39
-.equ LINUX_CLONE,         56
-.equ LINUX_FORK,          57
-.equ LINUX_VFORK,         58
-.equ LINUX_EXECVE,        59
-.equ LINUX_EXIT,          60
-.equ LINUX_WAIT4,         61
-.equ LINUX_KILL,          62
-.equ LINUX_UNAME,         63
-.equ LINUX_GETUID,        102
-.equ LINUX_GETGID,        104
-.equ LINUX_GETEUID,       107
-.equ LINUX_GETEGID,       108
-.equ LINUX_GETPPID,       110
-.equ LINUX_GETTID,        186
-.equ LINUX_CLOCK_GETTIME, 228
-.equ LINUX_EXIT_GROUP,    231
-.equ LINUX_GETRANDOM,     318
+gas_equ LINUX_, "NANOSLEEP, 35", "GETPID, 39", "CLONE, 56", "FORK, 57", "VFORK, 58", "EXECVE, 59"
+gas_enum LINUX_, 60, EXIT, WAIT4, KILL, UNAME
+gas_equ LINUX_, "GETUID, 102", "GETGID, 104", "GETEUID, 107", "GETEGID, 108", "GETPPID, 110"
+gas_equ LINUX_, "GETTID, 186", "CLOCK_GETTIME, 228", "EXIT_GROUP, 231", "GETRANDOM, 318"
 
 # Networking
-.equ LINUX_SOCKET,        41
-.equ LINUX_CONNECT,       42
-.equ LINUX_ACCEPT,        43
-.equ LINUX_SENDTO,        44
-.equ LINUX_RECVFROM,      45
-.equ LINUX_SHUTDOWN,      48
-.equ LINUX_BIND,          49
-.equ LINUX_LISTEN,        50
-.equ LINUX_SETSOCKOPT,    54
-.equ LINUX_GETSOCKOPT,    55
-.equ LINUX_ACCEPT4,       288
+gas_enum LINUX_, 41, SOCKET, CONNECT, ACCEPT, SENDTO, RECVFROM
+gas_enum LINUX_, 48, SHUTDOWN, BIND, LISTEN
+gas_equ LINUX_, "SETSOCKOPT, 54", "GETSOCKOPT, 55", "ACCEPT4, 288"
 
 # Raw syscall invoke macros (note: kernel clobbers %rcx and %r11)
 .macro linux_syscall0 nr

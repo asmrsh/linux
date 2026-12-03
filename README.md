@@ -1,8 +1,8 @@
 # `linux`
 
-> **Zero-dependency Linux x86_64 kernel ABI definitions for GNU Assembler (`gas`) — syscall numbers, `fcntl`/`mmap` flags, and `errno` codes.**
+> **Linux x86_64 kernel ABI definitions for GNU Assembler (`gas`) — syscall numbers, `fcntl`/`mmap` flags, and `errno` codes.**
 
-The foundational Linux ABI layer of the [`asmr`](https://github.com/asmrsh/asmr) ecosystem (analogous to `linux-raw-sys` in Rust). Zero dependencies, 100% pure x86_64 GAS headers, verified with [`asff`](https://github.com/asmrsh/asff).
+The foundational Linux ABI layer of the [`asmr`](https://github.com/asmrsh/asmr) ecosystem (analogous to `linux-raw-sys` in Rust). Its x86_64 GAS headers use `gas-macros` for constant tables and are verified with [`asff`](https://github.com/asmrsh/asff).
 
 ## Install
 

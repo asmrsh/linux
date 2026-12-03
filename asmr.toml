@@ -9,6 +9,7 @@ assembler = "gas"
 symbol_prefix = "linux_"
 license = "MIT"
 repository = "https://github.com/asmrsh/linux"
-description = "Zero-dependency Linux x86_64 kernel ABI definitions (syscall numbers, fcntl/mmap flags, errno)"
+description = "Linux x86_64 kernel ABI definitions (syscall numbers, fcntl/mmap flags, errno)"
 
 [dependencies]
+gas-macros = "^0.1.2"

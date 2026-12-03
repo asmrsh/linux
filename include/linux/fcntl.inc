@@ -4,40 +4,25 @@
 .ifndef LINUX_FCNTL_INC
 .equ LINUX_FCNTL_INC, 1
 
+.include "gas-macros/equ.inc"
+
 # Standard file descriptors
-.equ LINUX_STDIN,         0
-.equ LINUX_STDOUT,        1
-.equ LINUX_STDERR,        2
+gas_enum LINUX_, 0, STDIN, STDOUT, STDERR
 
 # open(2) / openat(2) flags
-.equ LINUX_O_RDONLY,      0
-.equ LINUX_O_WRONLY,      1
-.equ LINUX_O_RDWR,        2
-.equ LINUX_O_CREAT,       64
-.equ LINUX_O_EXCL,        128
-.equ LINUX_O_TRUNC,       512
-.equ LINUX_O_APPEND,      1024
-.equ LINUX_O_NONBLOCK,    2048
-.equ LINUX_O_DIRECTORY,   65536
-.equ LINUX_O_NOFOLLOW,    131072
-.equ LINUX_O_CLOEXEC,     524288
+gas_enum LINUX_O_, 0, RDONLY, WRONLY, RDWR
+gas_equ LINUX_O_, "CREAT, 64", "EXCL, 128", "TRUNC, 512", "APPEND, 1024", "NONBLOCK, 2048"
+gas_equ LINUX_O_, "DIRECTORY, 65536", "NOFOLLOW, 131072", "CLOEXEC, 524288"
 
 .equ LINUX_AT_FDCWD,      -100
 
 # lseek(2) whence
-.equ LINUX_SEEK_SET,      0
-.equ LINUX_SEEK_CUR,      1
-.equ LINUX_SEEK_END,      2
+gas_enum LINUX_SEEK_, 0, SET, CUR, END
 
 # mmap(2) protection & flags
-.equ LINUX_PROT_NONE,     0
-.equ LINUX_PROT_READ,     1
-.equ LINUX_PROT_WRITE,    2
+gas_enum LINUX_PROT_, 0, NONE, READ, WRITE
 .equ LINUX_PROT_EXEC,     4
 
-.equ LINUX_MAP_SHARED,    1
-.equ LINUX_MAP_PRIVATE,   2
-.equ LINUX_MAP_FIXED,     16
-.equ LINUX_MAP_ANONYMOUS, 32
+gas_equ LINUX_MAP_, "SHARED, 1", "PRIVATE, 2", "FIXED, 16", "ANONYMOUS, 32"
 
 .endif
