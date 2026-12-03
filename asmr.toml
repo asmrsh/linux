@@ -1,6 +1,6 @@
 [package]
 name = "linux"
-version = "0.2.0"
+version = "0.2.1"
 kind = "lib"
 arch = ["x86_64"]
 os = ["linux"]
@@ -13,3 +13,6 @@ description = "Linux x86_64 kernel ABI definitions (syscall numbers, fcntl/mmap 
 
 [dependencies]
 gas-macros = "^0.1.2"
+
+[reuse]
+constant_prefixes = ["LINUX_"]

@@ -10,6 +10,17 @@ The foundational Linux ABI layer of the [`asmr`](https://github.com/asmrsh/asmr)
 asmr add linux
 ```
 
+Install individual constants and macros with `asmr reuse`:
+
+```sh
+asmr reuse search linux_at_fdcwd
+asmr reuse api linux::LINUX_AT_FDCWD
+asmr reuse add linux::LINUX_AT_FDCWD linux::LINUX_OPENAT linux::linux_syscall3
+```
+
+Each selected name has its own `.inc` under `asmr-reuse/linux/`. Include the
+names the program uses.
+
 ## Headers
 
 - `linux/syscall.inc` — Linux x86_64 syscall numbers (`LINUX_READ`, `WRITE`, `OPEN`, `MMAP`, `FORK`, `EXECVE`, `EXIT`, `SOCKET`, `GETDENTS64`, `GETRANDOM`, ...) & `linux_syscall0`..`linux_syscall3` invoke macros
