@@ -38,6 +38,13 @@ gas_equ LINUX_, "SETSOCKOPT, 54", "GETSOCKOPT, 55", "ACCEPT4, 288"
     syscall
 .endm
 
+# Keep the 32-bit instruction encoding when the syscall number is loaded into eax.
+# asmr-api: in: 32-bit syscall number operand, preloaded syscall argument registers | clobber: rax, rcx, r11 | ret: raw kernel result in rax
+.macro linux_sysl nr
+    movl  \nr, %eax
+    syscall
+.endm
+
 # asmr-api: in: syscall number operand, first argument operand | clobber: rax, rcx, rdi, r11 | ret: raw kernel result in rax
 .macro linux_syscall1 nr, a1
     movq  \nr, %rax

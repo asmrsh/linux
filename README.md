@@ -24,6 +24,7 @@ names the program uses.
 ## Headers
 
 - `linux/syscall.inc` — Linux x86_64 syscall numbers (`LINUX_READ`, `WRITE`, `OPEN`, `MMAP`, `FORK`, `EXECVE`, `EXIT`, `SOCKET`, `GETDENTS64`, `GETRANDOM`, ...) & `linux_syscall0`..`linux_syscall3` invoke macros
+  - `linux_sysl` loads the number into `%eax` and uses the already-loaded syscall arguments. It assembles to `movl` followed by `syscall`.
 - `linux/fcntl.inc` — Standard FDs, `O_*`, `AT_FDCWD`, `SEEK_*`, `PROT_*`, `MAP_*` constants
 - `linux/errno.inc` — Standard Linux `ERRNO` codes (`LINUX_EPERM`, `ENOENT`, `EAGAIN`, `ENOMEM`, `EINVAL`, ...)
 - `linux/syscall-addr.inc` — load a pointer with `leaq` into syscall argument 1, 2, or 3 using `linux_syscall1_addr`, `linux_syscall3_addr2`, or `linux_syscall3_addr3`
