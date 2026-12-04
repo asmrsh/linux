@@ -26,6 +26,18 @@ names the program uses.
 - `linux/syscall.inc` — Linux x86_64 syscall numbers (`LINUX_READ`, `WRITE`, `OPEN`, `MMAP`, `FORK`, `EXECVE`, `EXIT`, `SOCKET`, `GETDENTS64`, `GETRANDOM`, ...) & `linux_syscall0`..`linux_syscall3` invoke macros
 - `linux/fcntl.inc` — Standard FDs, `O_*`, `AT_FDCWD`, `SEEK_*`, `PROT_*`, `MAP_*` constants
 - `linux/errno.inc` — Standard Linux `ERRNO` codes (`LINUX_EPERM`, `ENOENT`, `EAGAIN`, `ENOMEM`, `EINVAL`, ...)
+- `linux/syscall-addr.inc` — load a pointer with `leaq` into syscall argument 1, 2, or 3 using `linux_syscall1_addr`, `linux_syscall3_addr2`, or `linux_syscall3_addr3`
+
+```gas
+.include "linux/syscall-addr.inc"
+linux_syscall1_addr $LINUX_UNLINK, path(%rip)
+linux_syscall3_addr2 $LINUX_READ, %r12, buffer(%rip), $4096
+linux_syscall3_addr3 $LINUX_IOCTL, %r12, $request, 4(%rsp)
+```
+
+The macros load the number and then the arguments in register order.
+Keep registers used by later operands independent of earlier destinations.
+The raw kernel result is in `%rax`.
 
 ## License
 

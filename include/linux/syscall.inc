@@ -32,17 +32,20 @@ gas_enum LINUX_, 48, SHUTDOWN, BIND, LISTEN
 gas_equ LINUX_, "SETSOCKOPT, 54", "GETSOCKOPT, 55", "ACCEPT4, 288"
 
 # Raw syscall invoke macros (note: kernel clobbers %rcx and %r11)
+# asmr-api: in: syscall number operand, preloaded syscall argument registers | clobber: rax, rcx, r11 | ret: raw kernel result in rax
 .macro linux_syscall0 nr
     movq  \nr, %rax
     syscall
 .endm
 
+# asmr-api: in: syscall number operand, first argument operand | clobber: rax, rcx, rdi, r11 | ret: raw kernel result in rax
 .macro linux_syscall1 nr, a1
     movq  \nr, %rax
     movq  \a1, %rdi
     syscall
 .endm
 
+# asmr-api: in: syscall number operand, first argument operand, second argument operand | clobber: rax, rcx, rsi, rdi, r11 | ret: raw kernel result in rax
 .macro linux_syscall2 nr, a1, a2
     movq  \nr, %rax
     movq  \a1, %rdi
@@ -50,6 +53,7 @@ gas_equ LINUX_, "SETSOCKOPT, 54", "GETSOCKOPT, 55", "ACCEPT4, 288"
     syscall
 .endm
 
+# asmr-api: in: syscall number operand, first argument operand, second argument operand, third argument operand | clobber: rax, rcx, rdx, rsi, rdi, r11 | ret: raw kernel result in rax
 .macro linux_syscall3 nr, a1, a2, a3
     movq  \nr, %rax
     movq  \a1, %rdi

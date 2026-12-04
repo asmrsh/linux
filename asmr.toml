@@ -18,6 +18,7 @@ gas-macros = "0.1.9"
 
 [reuse]
 constant_prefixes = ["LINUX_"]
+macro_fingerprints = true
 
 [reuse.includes]
 "gas-macros/equ.inc" = ["gas_equ", "gas_enum"]
