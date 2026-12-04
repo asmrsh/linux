@@ -12,7 +12,12 @@ repository = "https://github.com/asmrsh/linux"
 description = "Linux x86_64 kernel ABI definitions (syscall numbers, fcntl/mmap flags, errno)"
 
 [dependencies]
-gas-macros = "^0.1.2"
+
+[release.dependencies]
+gas-macros = "0.1.9"
 
 [reuse]
 constant_prefixes = ["LINUX_"]
+
+[reuse.includes]
+"gas-macros/equ.inc" = ["gas_equ", "gas_enum"]
