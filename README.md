@@ -21,6 +21,19 @@ asmr reuse add linux::LINUX_AT_FDCWD linux::LINUX_OPENAT linux::linux_syscall3
 Each selected name has its own `.inc` under `asmr-reuse/linux/`. Include the
 names the program uses.
 
+For a minimal entry point, install `linux::LINUX_EXIT` and
+`linux::linux_syscall1` with `asmr reuse add`. Syscall macros take GAS
+operands. Prefix immediate syscall numbers and argument values with `$`.
+
+```gas
+.include "asmr-reuse/linux/LINUX_EXIT.inc"
+.include "asmr-reuse/linux/linux_syscall1.inc"
+.text
+.globl _start
+_start:
+    linux_syscall1 $LINUX_EXIT, $0
+```
+
 ## Headers
 
 - `linux/syscall.inc` — Linux x86_64 syscall numbers (`LINUX_READ`, `WRITE`, `OPEN`, `MMAP`, `FORK`, `EXECVE`, `EXIT`, `SOCKET`, `GETDENTS64`, `GETRANDOM`, ...) & `linux_syscall0`..`linux_syscall3` invoke macros
