@@ -1,5 +1,9 @@
 # `linux`
 
+<!-- readmeter:views -->
+![README](https://github.com/LIghtJUNction/gh-readmeter/releases/download/portfolio-readmeters/repo-1479847092.gif)![README views (estimated)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FLIghtJUNction%2Fgh-readmeter%2Freleases%2Fassets%2F872180793&query=%24.download_count&label=README%20%E6%9F%A5%E7%9C%8B%E6%AC%A1%E6%95%B0%EF%BC%88%E4%BC%B0%E7%AE%97%EF%BC%89&style=flat-square&labelColor=24292f&color=087f70)
+<!-- /readmeter:views -->
+
 > **Linux x86_64 kernel ABI definitions for GNU Assembler (`gas`) — syscall numbers, `fcntl`/`mmap` flags, and `errno` codes.**
 
 The foundational Linux ABI layer of the [`asmr`](https://github.com/asmrsh/asmr) ecosystem (analogous to `linux-raw-sys` in Rust). Its x86_64 GAS headers use `gas-macros` for constant tables and are verified with [`asff`](https://github.com/asmrsh/asff).
